@@ -1,0 +1,141 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Маленький сайт-пример</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #151a2b;
+      --text: #e5e7eb;
+      --muted: #aab2d6;
+      --accent: #7bd389;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Arial, sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.9); border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .container { width: min(1000px, 92%); margin: 0 auto; padding: 14px 0; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 700; }
+    nav { display: flex; gap: 20px; }
+    nav a { font-size: 14px; padding: 6px 8px; color: #eaeaf0; }
+    nav a:hover { background: rgba(255,255,255,.05); border-radius: 6px; }
+
+    .hero { padding: 60px 0; text-align: center;
+      background: linear-gradient(135deg, #1b1f32 0%, #0b1020 60%),
+                  radial-gradient(circle at 20% 20%, rgba(123,211,137,.15), transparent 40%);
+    }
+    .hero h1 { font-size: 2.4rem; margin: 0 0 8px; }
+    .hero p { color: var(--muted); max-width: 60ch; margin: 0 auto 16px; }
+    .btn { display: inline-block; padding: 10px 14px; border-radius: 8px;
+           border: 1px solid rgba(123,211,137,.6); color: #0f2b1f; background: rgba(123,211,137,.8);
+           font-weight: 600; text-decoration: none; }
+    main { padding: 40px 0 60px; }
+    section { padding: 40px 0; }
+    .section-title { font-size: 1.6rem; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: var(--card); padding: 16px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+    .card h3 { margin: 0 0 6px; }
+    form { display: grid; gap: 12px; max-width: 520px; }
+    input, textarea { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #0b1220; color: #eaeaf0; }
+    textarea { min-height: 120px; resize: vertical; }
+    footer { text-align: center; padding: 20px 0; color: var(--muted); font-size: 12px; }
+    @media (max-width: 600px) {
+      .container { flex-wrap: wrap; gap: 8px; }
+      nav { order: 2; width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Маленький сайт</div>
+      <nav aria-label="Главная навигация">
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <div>
+        <h1>Коротко о сайте</h1>
+        <p>Это минимальный пример одностраничного сайта с разделами, плавной прокруткой и простой формой контактов.</p>
+        <a class="btn" href="#contact">Связаться</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="section-title">О нас</h2>
+        <p>Мы создаём маленькие, быстрые веб-страницы. Этот пример демонстрирует стиль, структуру и базовую интерактивность без лишних зависимостей.</p>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title" style="background:#0f162a;">
+      <div class="container">
+        <h2 id="projects-title" class="section-title" style="color:#e8eaf8">Проекты</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Блокчёрный стиль</h3>
+            <p>Простая карточка проекта с минималистичным дизайном.</p>
+          </div>
+          <div class="card">
+            <h3>Одностраничник</h3>
+            <p>Секция "О нас" и форма контактов на одной странице.</p>
+          </div>
+          <div class="card">
+            <h3>Адаптивность</h3>
+            <p>Гибкая сетка с автоматическим заполнением колонок.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="section-title">Контакт</h2>
+        <p>Свяжитесь с нами, заполнив форму ниже.</p>
+        <form id="contactForm" autocomplete="on">
+          <label>
+            Имя
+            <input type="text" name="name" placeholder="Ваше имя" required>
+          </label>
+          <label>
+            Электронная почта
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            Сообщение
+            <textarea name="message" placeholder="Ваше сообщение..." required></textarea>
+          </label>
+          <button type="submit" class="btn" style="background:#1f8a70; color:white; border:none">Отправить</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 Пример маленького сайта. Все права сохранены.</footer>
+
+  <script>
+    // Простая обработка формы
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Спасибо! Сообщение отправлено условно.');
+      this.reset();
+    });
+    // Плавная прокрутка для всех якорей
+    document.documentElement.style.scrollBehavior = 'smooth';
+  </script>
+</body>
+</html>
